@@ -344,6 +344,12 @@
       justify-content: center;
       gap: var(--gap);
     }
+
+    /* rows of 4 spread evenly across the full width of the street */
+    .street-row.short {
+      justify-content: space-evenly;
+      gap: 0;
+    }
   }
 
   @media (min-width: 760px) {
@@ -869,7 +875,7 @@ function newRound() {
   let start = 0;
   [6, 4, 6, 4, 6].forEach(size => {
     const row = document.createElement("div");
-    row.className = "street-row";
+    row.className = "street-row" + (size === 4 ? " short" : "");
     street.appendChild(row);
     for (let i = 0; i < size; i++) rows[start + i] = row;
     start += size;
