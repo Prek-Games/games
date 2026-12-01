@@ -50,7 +50,7 @@
 
     .games {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 24px;
     }
 
@@ -142,6 +142,18 @@
 
     .flash.pic .apple { font-size: 2.4rem; line-height: 1; }
 
+    .art-gingerbread {
+      background: linear-gradient(180deg, #17244a, #2f4a85);
+      align-items: flex-end;
+      padding-bottom: 10px;
+      gap: 0;
+    }
+
+    .gb-house { width: 128px; }
+    .gb-friend { width: 54px; margin-left: -18px; transform: rotate(8deg); }
+    .gb-house svg, .gb-friend svg { display: block; width: 100%; height: auto; }
+    .gb-house-letter { font-family: "Trebuchet MS", Arial, sans-serif; font-weight: 700; fill: #2a1a10; }
+
     .game h2 {
       margin: 4px 0 0;
       font-size: clamp(1.5rem, 3.4vw, 1.9rem);
@@ -220,6 +232,64 @@
         </div>
         <h2>Letter Picture Cards</h2>
         <p>Letter cards with a picture for each sound. Teachers pick the letters or a letter set first.</p>
+        <span class="play">Play</span>
+      </a>
+      <a class="game" href="gingerbread.html">
+        <div class="art art-gingerbread" aria-hidden="true">
+          <div class="gb-house"><svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="25" y="16" width="16" height="30" fill="#b9673a" stroke="#3b2416" stroke-width="2.5"/>
+    <path d="M25 26 h16 M33 16 v10 M25 36 h16" stroke="#3b2416" stroke-width="1.6"/>
+    <rect x="21" y="11" width="24" height="7" rx="1.5" fill="#c97a45" stroke="#3b2416" stroke-width="2.5"/>
+    <path d="M18 58 L60 20 L102 58 L102 120 L18 120 Z" fill="#c8783f" stroke="#3b2416" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="22.5" cy="72" r="1.9" fill="#fff"/><circle cx="97.5" cy="72" r="1.9" fill="#fff"/><circle cx="22.5" cy="79.5" r="1.9" fill="#fff"/><circle cx="97.5" cy="79.5" r="1.9" fill="#fff"/><circle cx="22.5" cy="87" r="1.9" fill="#fff"/><circle cx="97.5" cy="87" r="1.9" fill="#fff"/><circle cx="22.5" cy="94.5" r="1.9" fill="#fff"/><circle cx="97.5" cy="94.5" r="1.9" fill="#fff"/><circle cx="22.5" cy="102" r="1.9" fill="#fff"/><circle cx="97.5" cy="102" r="1.9" fill="#fff"/><circle cx="22.5" cy="109.5" r="1.9" fill="#fff"/><circle cx="97.5" cy="109.5" r="1.9" fill="#fff"/>
+    <path d="M10 62 L60 12 L110 62" fill="none" stroke="#3b2416" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10 62 L60 12 L110 62" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 56 q4 9 8 0" fill="#fff" stroke="#3b2416" stroke-width="2"/><path d="M30 44 q4 9 8 0" fill="#fff" stroke="#3b2416" stroke-width="2"/><path d="M82 44 q4 9 8 0" fill="#fff" stroke="#3b2416" stroke-width="2"/><path d="M94 56 q4 9 8 0" fill="#fff" stroke="#3b2416" stroke-width="2"/>
+    <circle class="gb-halo" cx="15.6" cy="53.9" r="6.5" fill="#3fa7ff" style="--td:0.16s;--tw:1.40s"/><circle class="gb-bulb" cx="15.6" cy="53.9" r="3.6" fill="#3fa7ff" stroke="#3b2416" stroke-width="1.2" style="--td:0.16s;--tw:1.40s"/><circle class="gb-halo" cx="26.7" cy="47.8" r="6.5" fill="#ff9a2e" style="--td:0.64s;--tw:1.20s"/><circle class="gb-bulb" cx="26.7" cy="47.8" r="3.6" fill="#ff9a2e" stroke="#3b2416" stroke-width="1.2" style="--td:0.64s;--tw:1.20s"/><circle class="gb-halo" cx="37.8" cy="31.7" r="6.5" fill="#ff4d4d" style="--td:1.12s;--tw:1.70s"/><circle class="gb-bulb" cx="37.8" cy="31.7" r="3.6" fill="#ff4d4d" stroke="#3b2416" stroke-width="1.2" style="--td:1.12s;--tw:1.70s"/><circle class="gb-halo" cx="48.9" cy="25.6" r="6.5" fill="#ffd23f" style="--td:0.00s;--tw:1.50s"/><circle class="gb-bulb" cx="48.9" cy="25.6" r="3.6" fill="#ffd23f" stroke="#3b2416" stroke-width="1.2" style="--td:0.00s;--tw:1.50s"/><circle class="gb-halo" cx="60.0" cy="9.5" r="6.5" fill="#3ccf6e" style="--td:0.48s;--tw:1.30s"/><circle class="gb-bulb" cx="60.0" cy="9.5" r="3.6" fill="#3ccf6e" stroke="#3b2416" stroke-width="1.2" style="--td:0.48s;--tw:1.30s"/><circle class="gb-halo" cx="71.1" cy="25.6" r="6.5" fill="#3fa7ff" style="--td:0.96s;--tw:1.10s"/><circle class="gb-bulb" cx="71.1" cy="25.6" r="3.6" fill="#3fa7ff" stroke="#3b2416" stroke-width="1.2" style="--td:0.96s;--tw:1.10s"/><circle class="gb-halo" cx="82.2" cy="31.7" r="6.5" fill="#ff9a2e" style="--td:1.44s;--tw:1.60s"/><circle class="gb-bulb" cx="82.2" cy="31.7" r="3.6" fill="#ff9a2e" stroke="#3b2416" stroke-width="1.2" style="--td:1.44s;--tw:1.60s"/><circle class="gb-halo" cx="93.3" cy="47.8" r="6.5" fill="#ff4d4d" style="--td:0.32s;--tw:1.40s"/><circle class="gb-bulb" cx="93.3" cy="47.8" r="3.6" fill="#ff4d4d" stroke="#3b2416" stroke-width="1.2" style="--td:0.32s;--tw:1.40s"/><circle class="gb-halo" cx="104.4" cy="53.9" r="6.5" fill="#ffd23f" style="--td:0.80s;--tw:1.20s"/><circle class="gb-bulb" cx="104.4" cy="53.9" r="3.6" fill="#ffd23f" stroke="#3b2416" stroke-width="1.2" style="--td:0.80s;--tw:1.20s"/>
+    <circle cx="60" cy="57" r="18" fill="#e5483a" stroke="#3b2416" stroke-width="2.5"/>
+    <circle cx="60" cy="57" r="14" fill="#fff8e6"/>
+    <text class="gb-house-letter" x="60" y="57" text-anchor="middle" dominant-baseline="central" font-size="26">G</text>
+    <g class="gb-window-glow">
+      <rect x="27" y="80" width="17" height="17" rx="1.5" fill="#ffc34d" stroke="#3b2416" stroke-width="2.2"/>
+      <path d="M35.5 80 v17 M27 88.5 h17" stroke="#3b2416" stroke-width="1.8"/>
+      <rect x="76" y="80" width="17" height="17" rx="1.5" fill="#ffc34d" stroke="#3b2416" stroke-width="2.2"/>
+      <path d="M84.5 80 v17 M76 88.5 h17" stroke="#3b2416" stroke-width="1.8"/>
+    </g>
+    <path d="M51 120 V96 a9 9 0 0 1 18 0 V120 Z" fill="#e5483a" stroke="#3b2416" stroke-width="2.5"/>
+    <circle cx="64.5" cy="108" r="1.8" fill="#fff8e6" stroke="#3b2416" stroke-width="1"/>
+    <path d="M16 121 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0" fill="#fff" stroke="#3b2416" stroke-width="2"/>
+  </svg></div>
+          <div class="gb-friend"><svg viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    
+    <g fill="#3b2416" stroke="#3b2416" stroke-width="6" stroke-linejoin="round">
+      <rect x="8" y="40" width="84" height="20" rx="10"/>
+      <path d="M32 66 L23 99 Q22 107 31 107 L41 107 Q47 107 48 100 L50 86 L52 100 Q53 107 59 107 L69 107 Q78 107 77 99 L68 66 Z"/>
+      <ellipse cx="50" cy="66" rx="21" ry="22"/>
+      <circle cx="50" cy="25" r="19"/>
+    </g>
+    
+    <g fill="#c8783f" stroke="none" stroke-width="0" stroke-linejoin="round">
+      <rect x="8" y="40" width="84" height="20" rx="10"/>
+      <path d="M32 66 L23 99 Q22 107 31 107 L41 107 Q47 107 48 100 L50 86 L52 100 Q53 107 59 107 L69 107 Q78 107 77 99 L68 66 Z"/>
+      <ellipse cx="50" cy="66" rx="21" ry="22"/>
+      <circle cx="50" cy="25" r="19"/>
+    </g>
+    <path d="M13 44 l3 5 l3 -5 l3 5 M81 44 l3 5 l3 -5 l3 5 M25 101 l4 -4 l4 4 l4 -4 M56 101 l4 -4 l4 4 l4 -4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38 12 q6 -5 12 0 q6 -5 12 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="43" cy="24" r="3" fill="#2a1a10"/>
+    <circle cx="57" cy="24" r="3" fill="#2a1a10"/>
+    <circle cx="44" cy="23" r="1" fill="#fff"/>
+    <circle cx="58" cy="23" r="1" fill="#fff"/>
+    <ellipse cx="38" cy="31" rx="4" ry="2.6" fill="#ff8f8f" opacity="0.7"/>
+    <ellipse cx="62" cy="31" rx="4" ry="2.6" fill="#ff8f8f" opacity="0.7"/>
+    <path d="M43 32 q7 6 14 0" fill="none" stroke="#2a1a10" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="50" cy="56" r="3.6" fill="#e5483a" stroke="#2a1a10" stroke-width="1.2"/>
+    <circle cx="50" cy="67" r="3.6" fill="#3ccf6e" stroke="#2a1a10" stroke-width="1.2"/>
+    <circle cx="50" cy="78" r="3.6" fill="#3fa7ff" stroke="#2a1a10" stroke-width="1.2"/>
+  </svg></div>
+        </div>
+        <h2>Gingerbread Hide and Seek</h2>
+        <p>Guess which lettered house the gingerbread friend is hiding behind. The teacher picks the hiding spot.</p>
         <span class="play">Play</span>
       </a>
     </div>

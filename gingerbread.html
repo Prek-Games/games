@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gingerbread Hide and Seek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Layout: a snowy night street. Teacher screen to pick the hiding spot; game screen with the houses. */
+  :root {
+    --night: #17244a;
+    --night-2: #24386b;
+    --snow: #f7fbff;
+    --snow-dim: #c9d6ee;
+    --ginger: #c8783f;
+    --ginger-dark: #8f4d22;
+    --outline: #3b2416;
+    --icing: #ffffff;
+    --door: #e5483a;
+    --glow: #ffcf5a;
+    --mint: #6fd3a0;
+    --berry: #e5483a;
+    --shadow: rgba(5, 10, 30, 0.45);
+    --display: 'Baloo 2', 'Trebuchet MS', sans-serif;
+    --body: 'Nunito', 'Trebuchet MS', sans-serif;
+    --letters: 'Andika Reader', 'Andika', 'Century Gothic', 'Trebuchet MS', sans-serif;
+  }
+
+  /* Andika: a font made for beginning readers (single-story a and g). Embedded so it works offline. */
+  @font-face {
+    font-family: 'Andika Reader';
+    font-weight: 700;
+    src: url(data:font/woff2;base64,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) format('woff2');
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+  }
+
+  html {
+    background-color: var(--night-2);
+  }
+
+  body {
+    font-family: var(--body);
+    color: var(--snow);
+    background-color: var(--night-2);
+    background-image:
+      radial-gradient(ellipse 900px 500px at 50% -10%, rgba(120, 160, 255, 0.25), transparent 70%),
+      linear-gradient(180deg, var(--night) 0%, var(--night-2) 70%, #2f4a85 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+
+  /* falling snow */
+  .snowfall {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .flake {
+    position: absolute;
+    top: -12px;
+    width: var(--size, 6px);
+    height: var(--size, 6px);
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0.75;
+    animation: snow-fall var(--dur, 12s) linear infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  @keyframes snow-fall {
+    from { transform: translate(0, -12px); }
+    to { transform: translate(var(--drift, 30px), 105vh); }
+  }
+
+  #app {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+
+  .header {
+    text-align: center;
+  }
+
+  .header h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(30px, 5vw, 50px);
+    line-height: 1.05;
+    margin: 4px 0 4px;
+    color: var(--snow);
+    text-shadow: 0 3px 0 var(--ginger-dark), 0 8px 20px rgba(0, 0, 0, 0.35);
+    text-wrap: balance;
+  }
+
+  .header .sub {
+    margin: 0;
+    font-size: clamp(15px, 2.2vw, 19px);
+    font-weight: 700;
+    color: var(--snow-dim);
+  }
+
+  /* Tabs, same idea as the other letter games */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 16px 0 18px;
+  }
+
+  .tab-btn {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--night);
+    background: var(--snow);
+    border: none;
+    border-radius: 12px;
+    padding: 10px 26px 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+    transition: transform 0.12s ease;
+  }
+
+  .tab-btn:hover { transform: translateY(-2px); }
+
+  .tab-btn.active {
+    background: var(--glow);
+    color: #3a2a10;
+    box-shadow: 0 4px 0 #b98a2c;
+  }
+
+  .tab-btn:focus-visible,
+  .chip:focus-visible,
+  .pick-tile:focus-visible,
+  .big-btn:focus-visible,
+  .spot:focus-visible {
+    outline: 4px solid var(--glow);
+    outline-offset: 3px;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ---------- Teacher panel ---------- */
+  .teacher-card {
+    max-width: 860px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    padding: 18px 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .teacher-card h2 {
+    font-family: var(--display);
+    font-size: 22px;
+    margin: 0 0 4px;
+  }
+
+  .teacher-card .hint {
+    margin: 0 0 12px;
+    color: var(--snow-dim);
+    font-size: 15px;
+  }
+
+  .answer-line {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--glow);
+    margin: 0 0 12px;
+  }
+
+  .pick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+    gap: 8px;
+  }
+
+  .pick-tile {
+    font-family: var(--letters);
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--snow);
+    background: rgba(0, 0, 0, 0.18);
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    padding: 8px 0 6px;
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .pick-tile:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.1); }
+
+  .pick-tile.selected {
+    background: var(--glow);
+    border-color: var(--glow);
+    color: #3a2a10;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    font-family: var(--body);
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--snow);
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    padding: 8px 16px;
+    cursor: pointer;
+  }
+
+  .chip:hover { background: rgba(255, 255, 255, 0.16); }
+
+  .chip.selected {
+    background: var(--glow);
+    border-color: var(--glow);
+    color: #3a2a10;
+  }
+
+  .chip .case-sample {
+    font-family: var(--letters);
+    font-size: 17px;
+  }
+
+  .go-row {
+    display: flex;
+    justify-content: center;
+  }
+
+  .big-btn {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 20px;
+    color: #3a2a10;
+    background: var(--glow);
+    border: none;
+    border-radius: 14px;
+    padding: 12px 34px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #b98a2c, 0 10px 18px var(--shadow);
+    transition: transform 0.1s ease;
+  }
+
+  .big-btn:hover { transform: translateY(-2px); }
+  .big-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #b98a2c; }
+
+  .big-btn.quiet {
+    color: var(--snow);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: none;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+  }
+
+  /* ---------- Game panel ---------- */
+  .game-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 16px;
+    margin-bottom: 8px;
+  }
+
+  .status {
+    min-height: 40px;
+    text-align: center;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(20px, 3.2vw, 30px);
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+
+  .guess-count {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--snow-dim);
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .small-btn {
+    font-family: var(--body);
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--snow);
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+    padding: 7px 14px;
+    cursor: pointer;
+  }
+
+  .small-btn:hover { background: rgba(255, 255, 255, 0.12); }
+
+  /* The street: rows of 6 on wide screens (A-X in 4 rows, then Y and Z), 4 across on phones.
+     On a big screen it shrinks so all 5 rows fit without scrolling. */
+  .street {
+    --cols: 4;
+    --gap: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px var(--gap);
+    margin: 0 auto;
+    padding-top: 6px;
+  }
+
+  @media (min-width: 760px) {
+    .street {
+      --cols: 6;
+      --gap: 14px;
+      max-width: min(100%, max(680px, calc((100vh - 390px) / 5 * 0.92 * 6 + 5 * 14px)));
+    }
+  }
+
+  .spot {
+    position: relative;
+    flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+    aspect-ratio: 120 / 130;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .spot:disabled { cursor: default; }
+
+  /* snowy patch the house sits on (what you see when the house lifts) */
+  .spot .yard {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    bottom: 0;
+    height: 18%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 40%, #ffffff, #dbe7fb 70%);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  }
+
+  .spot .friend-slot {
+    position: absolute;
+    left: 22%;
+    right: 22%;
+    bottom: 5%;
+    z-index: 1;
+  }
+
+  .spot .house {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    transition: transform 0.45s cubic-bezier(0.3, 1.35, 0.5, 1), opacity 0.4s ease, filter 0.4s ease;
+    transform-origin: 50% 100%;
+  }
+
+  .spot .house svg,
+  .friend svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .spot:not(:disabled):hover .house { transform: translateY(-3%) rotate(-1.5deg); }
+
+  .spot.peek { z-index: 5; }
+  .spot.peek .house { transform: translateY(-34%) rotate(4deg); }
+
+  .spot.checked .house {
+    filter: grayscale(0.75) brightness(0.55);
+  }
+
+  .spot.found { z-index: 6; }
+  .spot.found .house { transform: translateY(-64%) rotate(-12deg); }
+
+  .spot.found .friend {
+    animation: pop-up 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both, wiggle 0.9s ease-in-out 0.6s infinite;
+  }
+
+  .round-over .spot:not(.found) .house {
+    filter: grayscale(0.5) brightness(0.6);
+  }
+
+  @keyframes pop-up {
+    from { transform: translateY(40%) scale(0.3); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+  }
+
+  /* house letter */
+  .house-letter {
+    font-family: var(--letters);
+    font-weight: 700;
+    fill: #2a1a10;
+  }
+
+  /* twinkling lights */
+  .bulb,
+  .halo {
+    animation: twinkle var(--tw, 1.6s) ease-in-out infinite alternate;
+    animation-delay: var(--td, 0s);
+  }
+
+  .halo { opacity: 0.35; }
+
+  @keyframes twinkle {
+    0% { opacity: 0.35; }
+    100% { opacity: 1; }
+  }
+
+  .window-glow {
+    animation: flicker 3.2s ease-in-out infinite alternate;
+  }
+
+  @keyframes flicker {
+    0% { opacity: 0.8; }
+    100% { opacity: 1; }
+  }
+
+  /* found message */
+  .found-card {
+    position: fixed;
+    left: 50%;
+    bottom: max(18px, env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 30;
+    width: min(560px, calc(100% - 32px));
+    background: var(--snow);
+    color: #2a1a10;
+    border: 5px solid var(--glow);
+    border-radius: 24px;
+    padding: 14px 18px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    animation: rise 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  }
+
+  .found-card[hidden] { display: none; }
+
+  .found-card .friend {
+    flex: 0 0 74px;
+    animation: wiggle 0.9s ease-in-out infinite;
+  }
+
+  .found-card h2 {
+    font-family: var(--display);
+    font-size: clamp(22px, 3.6vw, 30px);
+    margin: 0;
+    line-height: 1.1;
+  }
+
+  .found-card p {
+    margin: 4px 0 10px;
+    font-weight: 700;
+    font-size: 16px;
+    color: #5a4636;
+  }
+
+  .found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .found-card .big-btn { font-size: 18px; padding: 10px 24px; }
+
+  .found-card .big-btn.quiet {
+    color: #2a1a10;
+    border-color: rgba(42, 26, 16, 0.3);
+    background: transparent;
+  }
+
+  @keyframes rise {
+    from { transform: translate(-50%, 60px); opacity: 0; }
+    to { transform: translate(-50%, 0); opacity: 1; }
+  }
+
+  .confetti-piece {
+    position: fixed;
+    top: -20px;
+    width: 12px;
+    height: 18px;
+    border-radius: 4px;
+    pointer-events: none;
+    z-index: 40;
+    animation: fall linear forwards;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0.9; }
+  }
+
+  /* full screen for the smartboard */
+  body.is-fullscreen .header,
+  body.is-fullscreen .tabs { display: none; }
+  body.is-fullscreen #app { padding-top: 14px; }
+  @media (min-width: 760px) {
+    body.is-fullscreen .street {
+      max-width: min(100%, max(680px, calc((100vh - 200px) / 5 * 0.92 * 6 + 5 * 14px)));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flake, .bulb, .halo, .window-glow { animation: none; }
+    .spot.found .friend, .found-card .friend { animation: none; }
+    .spot .house { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="snowfall" id="snowfall" aria-hidden="true"></div>
+
+<div id="app">
+  <div class="header">
+    <h1>Gingerbread Hide and Seek</h1>
+    <p class="sub">The gingerbread friend is hiding behind one house. Which letter?</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-teacher-btn" type="button">Teacher</button>
+    <button class="tab-btn" id="tab-game-btn" type="button">Game</button>
+  </div>
+
+  <div class="panel active" id="panel-teacher">
+    <div class="teacher-card">
+      <section>
+        <h2>Where is the gingerbread friend hiding?</h2>
+        <p class="hint">Tap a letter. The children won't see this screen, so pick a house here, then tap Start.</p>
+        <p class="answer-line" id="answer-line" aria-live="polite"></p>
+        <div class="pick-grid" id="pick-grid"></div>
+        <div class="chips" style="margin-top: 12px;">
+          <button class="chip" id="random-chip" type="button">Surprise me (a new random house each game)</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Letters on the houses</h2>
+        <div class="chips" id="case-chips">
+          <button class="chip" type="button" data-case="upper"><span class="case-sample">A B C</span> Capital</button>
+          <button class="chip" type="button" data-case="lower"><span class="case-sample">a b c</span> Lowercase</button>
+          <button class="chip" type="button" data-case="both"><span class="case-sample">Aa Bb</span> Both</button>
+        </div>
+      </section>
+
+      <div class="go-row">
+        <button class="big-btn" id="start-btn" type="button">Start the game &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-game">
+    <div class="game-top">
+      <span class="guess-count" id="guess-count">Guesses: 0</span>
+      <button class="small-btn" id="new-game-btn" type="button">Hide again</button>
+      <button class="small-btn" id="fs-btn" type="button" hidden>&#x26F6; Full screen</button>
+    </div>
+    <p class="status" id="status" aria-live="polite">Pick a house!</p>
+    <div class="street" id="street"></div>
+  </div>
+</div>
+
+<div class="found-card" id="found-card" role="dialog" aria-labelledby="found-title" hidden>
+  <div class="friend" id="found-friend"></div>
+  <div>
+    <h2 id="found-title">You found me!</h2>
+    <p id="found-text"></p>
+    <div class="found-actions">
+      <button class="big-btn" id="again-btn" type="button">Play again</button>
+      <button class="big-btn quiet" id="close-found-btn" type="button">Look at the houses</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const BULB_COLORS = ["#ff4d4d", "#ffd23f", "#3ccf6e", "#3fa7ff", "#ff9a2e"];
+const OUTLINE = "#3b2416";
+
+// ---------- settings (saved in this browser; works even if storage is blocked) ----------
+const STORE_KEY = "gingerbread.settings";
+const settings = { hide: "random", letterCase: "upper" };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved && (saved.hide === "random" || LETTERS.includes(saved.hide))) settings.hide = saved.hide;
+  if (saved && ["upper", "lower", "both"].includes(saved.letterCase)) settings.letterCase = saved.letterCase;
+} catch (e) { /* ignore */ }
+
+function saveSettings() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(settings)); } catch (e) { /* ignore */ }
+}
+
+function labelFor(letter) {
+  if (settings.letterCase === "lower") return letter.toLowerCase();
+  if (settings.letterCase === "both") return letter + letter.toLowerCase();
+  return letter;
+}
+
+// ---------- drawings ----------
+function houseSVG(index, letter) {
+  // roof icing runs along two slopes: (10,62) -> (60,12) -> (110,62)
+  const bulbs = [];
+  const count = 9;
+  for (let i = 0; i < count; i++) {
+    const t = (i + 0.5) / count;
+    const x = 10 + t * 100;
+    const yOnRoof = t < 0.5 ? 62 - t * 2 * 50 : 12 + (t - 0.5) * 2 * 50;
+    const jitter = (i % 2 === 0 ? -2.5 : 2.5);
+    const color = BULB_COLORS[(index + i) % BULB_COLORS.length];
+    const delay = ((index * 7 + i * 3) % 10) / 10 * 1.6;
+    const speed = 1.1 + ((index + i * 5) % 7) / 10;
+    bulbs.push(
+      `<circle class="halo" cx="${x.toFixed(1)}" cy="${(yOnRoof + jitter).toFixed(1)}" r="6.5" fill="${color}" style="--td:${delay.toFixed(2)}s;--tw:${speed.toFixed(2)}s"/>` +
+      `<circle class="bulb" cx="${x.toFixed(1)}" cy="${(yOnRoof + jitter).toFixed(1)}" r="3.6" fill="${color}" stroke="${OUTLINE}" stroke-width="1.2" style="--td:${delay.toFixed(2)}s;--tw:${speed.toFixed(2)}s"/>`
+    );
+  }
+
+  // icing drips hanging under the roof
+  let drips = "";
+  [[22, 56], [34, 44], [86, 44], [98, 56]].forEach(([x, y]) => {
+    drips += `<path d="M${x - 4} ${y} q4 9 8 0" fill="#fff" stroke="${OUTLINE}" stroke-width="2"/>`;
+  });
+
+  // icing dots down the walls
+  let dots = "";
+  for (let y = 72; y <= 110; y += 7.5) {
+    dots += `<circle cx="22.5" cy="${y}" r="1.9" fill="#fff"/><circle cx="97.5" cy="${y}" r="1.9" fill="#fff"/>`;
+  }
+
+  const label = labelFor(letter);
+  const fontSize = label.length > 1 ? 19 : 26;
+
+  return `<svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="25" y="16" width="16" height="30" fill="#b9673a" stroke="${OUTLINE}" stroke-width="2.5"/>
+    <path d="M25 26 h16 M33 16 v10 M25 36 h16" stroke="${OUTLINE}" stroke-width="1.6"/>
+    <rect x="21" y="11" width="24" height="7" rx="1.5" fill="#c97a45" stroke="${OUTLINE}" stroke-width="2.5"/>
+    <path d="M18 58 L60 20 L102 58 L102 120 L18 120 Z" fill="#c8783f" stroke="${OUTLINE}" stroke-width="3" stroke-linejoin="round"/>
+    ${dots}
+    <path d="M10 62 L60 12 L110 62" fill="none" stroke="${OUTLINE}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10 62 L60 12 L110 62" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    ${drips}
+    ${bulbs.join("")}
+    <circle cx="60" cy="57" r="18" fill="#e5483a" stroke="${OUTLINE}" stroke-width="2.5"/>
+    <circle cx="60" cy="57" r="14" fill="#fff8e6"/>
+    <text class="house-letter" x="60" y="57" text-anchor="middle" dominant-baseline="central" font-size="${fontSize}">${label}</text>
+    <g class="window-glow">
+      <rect x="27" y="80" width="17" height="17" rx="1.5" fill="#ffc34d" stroke="${OUTLINE}" stroke-width="2.2"/>
+      <path d="M35.5 80 v17 M27 88.5 h17" stroke="${OUTLINE}" stroke-width="1.8"/>
+      <rect x="76" y="80" width="17" height="17" rx="1.5" fill="#ffc34d" stroke="${OUTLINE}" stroke-width="2.2"/>
+      <path d="M84.5 80 v17 M76 88.5 h17" stroke="${OUTLINE}" stroke-width="1.8"/>
+    </g>
+    <path d="M51 120 V96 a9 9 0 0 1 18 0 V120 Z" fill="#e5483a" stroke="${OUTLINE}" stroke-width="2.5"/>
+    <circle cx="64.5" cy="108" r="1.8" fill="#fff8e6" stroke="${OUTLINE}" stroke-width="1"/>
+    <path d="M16 121 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0 q4 -6 8 0" fill="#fff" stroke="${OUTLINE}" stroke-width="2"/>
+  </svg>`;
+}
+
+function friendSVG() {
+  const C = "#c8783f";
+  const shapes = (fill, stroke, w) => `
+    <g fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round">
+      <rect x="8" y="40" width="84" height="20" rx="10"/>
+      <path d="M32 66 L23 99 Q22 107 31 107 L41 107 Q47 107 48 100 L50 86 L52 100 Q53 107 59 107 L69 107 Q78 107 77 99 L68 66 Z"/>
+      <ellipse cx="50" cy="66" rx="21" ry="22"/>
+      <circle cx="50" cy="25" r="19"/>
+    </g>`;
+  return `<svg viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    ${shapes(OUTLINE, OUTLINE, 6)}
+    ${shapes(C, "none", 0)}
+    <path d="M13 44 l3 5 l3 -5 l3 5 M81 44 l3 5 l3 -5 l3 5 M25 101 l4 -4 l4 4 l4 -4 M56 101 l4 -4 l4 4 l4 -4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38 12 q6 -5 12 0 q6 -5 12 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="43" cy="24" r="3" fill="#2a1a10"/>
+    <circle cx="57" cy="24" r="3" fill="#2a1a10"/>
+    <circle cx="44" cy="23" r="1" fill="#fff"/>
+    <circle cx="58" cy="23" r="1" fill="#fff"/>
+    <ellipse cx="38" cy="31" rx="4" ry="2.6" fill="#ff8f8f" opacity="0.7"/>
+    <ellipse cx="62" cy="31" rx="4" ry="2.6" fill="#ff8f8f" opacity="0.7"/>
+    <path d="M43 32 q7 6 14 0" fill="none" stroke="#2a1a10" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="50" cy="56" r="3.6" fill="#e5483a" stroke="#2a1a10" stroke-width="1.2"/>
+    <circle cx="50" cy="67" r="3.6" fill="#3ccf6e" stroke="#2a1a10" stroke-width="1.2"/>
+    <circle cx="50" cy="78" r="3.6" fill="#3fa7ff" stroke="#2a1a10" stroke-width="1.2"/>
+  </svg>`;
+}
+
+// ---------- sounds ----------
+function audioCtx() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  return AC ? new AC() : null;
+}
+
+function playMiss() {
+  const ctx = audioCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(392, now);
+  osc.frequency.exponentialRampToValueAtTime(262, now + 0.28);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.16, now + 0.03);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.4);
+  setTimeout(() => ctx.close(), 700);
+}
+
+function playFound() {
+  const ctx = audioCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  // jingly bell melody: C E G C, then a sparkle
+  [[523.25, 0, 0.18], [659.25, 0.16, 0.18], [783.99, 0.32, 0.22], [1046.5, 0.52, 0.5], [1318.5, 0.8, 0.5]].forEach(([f, t, d]) => {
+    [1, 2.01].forEach((mult, k) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = k === 0 ? "triangle" : "sine";
+      osc.frequency.setValueAtTime(f * mult, now + t);
+      gain.gain.setValueAtTime(0.0001, now + t);
+      gain.gain.exponentialRampToValueAtTime(k === 0 ? 0.22 : 0.08, now + t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + t + d);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + t);
+      osc.stop(now + t + d + 0.05);
+    });
+  });
+  setTimeout(() => ctx.close(), 1800);
+}
+
+function confetti() {
+  const colors = ["#ff4d4d", "#ffd23f", "#3ccf6e", "#3fa7ff", "#ffffff", "#c8783f"];
+  for (let i = 0; i < 80; i++) {
+    const piece = document.createElement("div");
+    piece.className = "confetti-piece";
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDuration = 1.6 + Math.random() * 1.4 + "s";
+    piece.style.animationDelay = Math.random() * 0.15 + "s";
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 3300);
+  }
+}
+
+// ---------- teacher screen ----------
+const pickGrid = document.getElementById("pick-grid");
+const randomChip = document.getElementById("random-chip");
+const answerLine = document.getElementById("answer-line");
+
+function renderTeacher() {
+  pickGrid.innerHTML = "";
+  LETTERS.forEach(letter => {
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "pick-tile" + (settings.hide === letter ? " selected" : "");
+    tile.textContent = labelFor(letter);
+    tile.setAttribute("aria-pressed", settings.hide === letter ? "true" : "false");
+    tile.setAttribute("aria-label", "Hide behind " + letter);
+    tile.addEventListener("click", () => {
+      settings.hide = letter;
+      saveSettings();
+      renderTeacher();
+    });
+    pickGrid.appendChild(tile);
+  });
+  randomChip.classList.toggle("selected", settings.hide === "random");
+  randomChip.setAttribute("aria-pressed", settings.hide === "random" ? "true" : "false");
+  document.querySelectorAll("#case-chips .chip").forEach(chip => {
+    const on = chip.dataset.case === settings.letterCase;
+    chip.classList.toggle("selected", on);
+    chip.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  answerLine.textContent = settings.hide === "random"
+    ? "Hiding spot: a surprise. A new random house each game."
+    : `Hiding spot: behind the letter ${labelFor(settings.hide)}.`;
+}
+
+randomChip.addEventListener("click", () => {
+  settings.hide = "random";
+  saveSettings();
+  renderTeacher();
+});
+
+document.querySelectorAll("#case-chips .chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    settings.letterCase = chip.dataset.case;
+    saveSettings();
+    renderTeacher();
+  });
+});
+
+// ---------- game ----------
+const street = document.getElementById("street");
+const statusText = document.getElementById("status");
+const guessCount = document.getElementById("guess-count");
+const foundCard = document.getElementById("found-card");
+
+let target = null;
+let guesses = 0;
+let busy = false;
+let roundOver = false;
+let roundId = 0;
+
+function setGuesses(n) {
+  guesses = n;
+  guessCount.textContent = `Guesses: ${n}`;
+}
+
+function newRound() {
+  roundId++;
+  target = settings.hide === "random" ? LETTERS[Math.floor(Math.random() * LETTERS.length)] : settings.hide;
+  setGuesses(0);
+  busy = false;
+  roundOver = false;
+  foundCard.hidden = true;
+  street.classList.remove("round-over");
+  statusText.textContent = "Where is the gingerbread friend hiding? Pick a house!";
+  street.innerHTML = "";
+  LETTERS.forEach((letter, index) => {
+    const spot = document.createElement("button");
+    spot.type = "button";
+    spot.className = "spot";
+    spot.dataset.letter = letter;
+    spot.setAttribute("aria-label", "House " + letter);
+    spot.innerHTML = `<div class="yard"></div><div class="friend-slot"></div><div class="house">${houseSVG(index, letter)}</div>`;
+    spot.addEventListener("click", () => guess(spot));
+    street.appendChild(spot);
+  });
+}
+
+function guess(spot) {
+  if (busy || roundOver || spot.classList.contains("checked")) return;
+  const letter = spot.dataset.letter;
+  const shown = labelFor(letter);
+  const thisRound = roundId;
+  busy = true;
+  setGuesses(guesses + 1);
+
+  if (letter === target) {
+    roundOver = true;
+    spot.querySelector(".friend-slot").innerHTML = `<div class="friend">${friendSVG()}</div>`;
+    spot.classList.add("found");
+    street.classList.add("round-over");
+    statusText.textContent = `You found the gingerbread friend behind ${shown}!`;
+    playFound();
+    confetti();
+    document.querySelectorAll(".spot").forEach(s => { s.disabled = true; });
+    setTimeout(() => {
+      if (thisRound !== roundId) return;
+      document.getElementById("found-text").textContent =
+        `I was hiding behind the letter ${shown}. You found me in ${guesses} ${guesses === 1 ? "guess" : "guesses"}!`;
+      foundCard.hidden = false;
+      busy = false;
+      document.getElementById("again-btn").focus({ preventScroll: true });
+    }, 1300);
+    return;
+  }
+
+  spot.classList.add("peek");
+  playMiss();
+  statusText.textContent = `Not behind ${shown}. Try another house!`;
+  setTimeout(() => {
+    if (thisRound !== roundId) return;
+    spot.classList.remove("peek");
+    spot.classList.add("checked");
+    spot.disabled = true;
+    spot.setAttribute("aria-label", `House ${letter}, already checked`);
+    busy = false;
+  }, 1100);
+}
+
+document.getElementById("again-btn").addEventListener("click", newRound);
+document.getElementById("new-game-btn").addEventListener("click", newRound);
+document.getElementById("close-found-btn").addEventListener("click", () => { foundCard.hidden = true; });
+document.getElementById("found-friend").innerHTML = friendSVG();
+
+// ---------- tabs ----------
+function switchTab(tab) {
+  document.getElementById("panel-teacher").classList.toggle("active", tab === "teacher");
+  document.getElementById("panel-game").classList.toggle("active", tab === "game");
+  document.getElementById("tab-teacher-btn").classList.toggle("active", tab === "teacher");
+  document.getElementById("tab-game-btn").classList.toggle("active", tab === "game");
+  window.scrollTo(0, 0);
+  if (tab === "game") {
+    newRound();
+  } else {
+    foundCard.hidden = true;
+    roundId++;
+  }
+}
+
+document.getElementById("tab-teacher-btn").addEventListener("click", () => switchTab("teacher"));
+document.getElementById("tab-game-btn").addEventListener("click", () => switchTab("game"));
+document.getElementById("start-btn").addEventListener("click", () => switchTab("game"));
+
+// ---------- full screen (smartboard) ----------
+const fsBtn = document.getElementById("fs-btn");
+const fsSupported = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+fsBtn.hidden = !fsSupported;
+function isFullscreen() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+fsBtn.addEventListener("click", () => {
+  const root = document.documentElement;
+  try {
+    if (isFullscreen()) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } else {
+      const result = (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+      if (result && result.catch) result.catch(() => {});
+    }
+  } catch (e) { /* not allowed here */ }
+});
+function fullscreenChanged() {
+  const on = isFullscreen();
+  document.body.classList.toggle("is-fullscreen", on);
+  fsBtn.innerHTML = on ? "Exit full screen" : "&#x26F6; Full screen";
+}
+document.addEventListener("fullscreenchange", fullscreenChanged);
+document.addEventListener("webkitfullscreenchange", fullscreenChanged);
+
+// ---------- snow ----------
+(function makeSnow() {
+  const box = document.getElementById("snowfall");
+  for (let i = 0; i < 40; i++) {
+    const flake = document.createElement("div");
+    flake.className = "flake";
+    flake.style.left = Math.random() * 100 + "vw";
+    flake.style.setProperty("--size", (3 + Math.random() * 5).toFixed(1) + "px");
+    flake.style.setProperty("--dur", (9 + Math.random() * 10).toFixed(1) + "s");
+    flake.style.setProperty("--delay", (-Math.random() * 18).toFixed(1) + "s");
+    flake.style.setProperty("--drift", (Math.random() * 60 - 30).toFixed(0) + "px");
+    flake.style.opacity = (0.4 + Math.random() * 0.5).toFixed(2);
+    box.appendChild(flake);
+  }
+})();
+
+renderTeacher();
+</script>
+</body>
+</html>
