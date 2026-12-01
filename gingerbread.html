@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gingerbread Hide and Seek</title>
+<title>Find the Gingerbread Man</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -617,8 +617,8 @@
 
 <div id="app">
   <div class="header">
-    <h1>Gingerbread Hide and Seek</h1>
-    <p class="sub">The gingerbread friend is hiding behind one house. Which letter?</p>
+    <h1>Find the Gingerbread Man</h1>
+    <p class="sub">The gingerbread man is hiding behind one house. Which letter?</p>
   </div>
 
   <div class="tabs">
@@ -629,7 +629,7 @@
   <div class="panel active" id="panel-teacher">
     <div class="teacher-card">
       <section>
-        <h2>Where is the gingerbread friend hiding?</h2>
+        <h2>Where is the gingerbread man hiding?</h2>
         <p class="hint">Tap a letter. The children won't see this screen, so pick a house here, then tap Start.</p>
         <p class="answer-line" id="answer-line" aria-live="polite"></p>
         <div class="pick-grid" id="pick-grid"></div>
@@ -920,7 +920,7 @@ function newRound() {
   roundOver = false;
   foundCard.hidden = true;
   street.classList.remove("round-over");
-  statusText.textContent = "Where is the gingerbread friend hiding? Pick a house!";
+  statusText.textContent = "Where is the gingerbread man hiding? Pick a house!";
   street.innerHTML = "";
   // rows of 6, 4, 6, 4, 6 = 26 houses
   const rows = [];
@@ -957,7 +957,7 @@ function guess(spot) {
     spot.querySelector(".friend-slot").innerHTML = `<div class="friend">${friendSVG()}</div>`;
     spot.classList.add("found");
     street.classList.add("round-over");
-    statusText.textContent = `You found the gingerbread friend behind ${shown}!`;
+    statusText.textContent = `You found the gingerbread man behind ${shown}!`;
     playFound();
     confetti();
     document.querySelectorAll(".spot").forEach(s => { s.disabled = true; });
