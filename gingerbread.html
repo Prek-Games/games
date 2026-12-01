@@ -284,6 +284,9 @@
   }
 
   .status {
+    position: relative;
+    z-index: 8; /* stays readable when a top-row house hops up */
+    text-shadow: 0 2px 6px rgba(10, 18, 45, 0.9);
     min-height: 40px;
     text-align: center;
     font-family: var(--display);
@@ -327,7 +330,7 @@
     justify-content: center;
     gap: 14px var(--gap);
     margin: 0 auto;
-    padding-top: 6px;
+    padding-top: 26px;
   }
 
   .street-row { display: contents; }
@@ -356,7 +359,7 @@
     .street {
       --cols: 6;
       --gap: 14px;
-      max-width: min(100%, max(680px, calc((100vh - 390px) / 5 * 0.92 * 6 + 5 * 14px)));
+      max-width: min(100%, max(680px, calc((100vh - 410px) / 5 * 0.92 * 6 + 5 * 14px)));
     }
   }
 
@@ -408,10 +411,57 @@
     height: auto;
   }
 
-  .spot:not(:disabled):hover .house { transform: translateY(-3%) rotate(-1.5deg); }
+  /* small nudge only where there is a real mouse (on touch screens :hover sticks after a tap) */
+  @media (hover: hover) {
+    .spot:not(:disabled):not(.peek):hover .house { transform: translateY(-3%) rotate(-1.5deg); }
+  }
 
   .spot.peek { z-index: 5; }
-  .spot.peek .house { transform: translateY(-34%) rotate(4deg); }
+  /* wrong guess: the house hops up, wobbles so everyone sees the empty yard, then settles back.
+     An animation (not a transition) so nothing else can override it. */
+  .spot.peek .house {
+    animation: peek-hop 1.1s ease-in-out both;
+  }
+
+  @keyframes peek-hop {
+    0% { transform: translateY(0) rotate(0deg); }
+    22% { transform: translateY(-44%) rotate(6deg); }
+    38% { transform: translateY(-44%) rotate(-6deg); }
+    54% { transform: translateY(-44%) rotate(5deg); }
+    70% { transform: translateY(-42%) rotate(0deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+  }
+
+  /* little "nobody here" puff in the empty yard */
+  .spot .empty-puff {
+    position: absolute;
+    left: 50%;
+    bottom: 9%;
+    z-index: 3;
+    transform: translateX(-50%);
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(14px, 1.6vw, 22px);
+    color: #3d5a91;
+    background: #ffffff;
+    border: 2px solid #c9d6ee;
+    border-radius: 999px;
+    padding: 1px 10px;
+    box-shadow: 0 3px 8px rgba(10, 18, 45, 0.35);
+    opacity: 0;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .spot.peek .empty-puff {
+    animation: puff 1.1s ease-in-out both;
+  }
+
+  @keyframes puff {
+    0%, 15% { opacity: 0; transform: translate(-50%, 6px) scale(0.6); }
+    30%, 65% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    85%, 100% { opacity: 0; transform: translate(-50%, -4px) scale(0.9); }
+  }
 
   .spot.checked .house {
     filter: grayscale(0.75) brightness(0.55);
@@ -549,13 +599,15 @@
   body.is-fullscreen #app { padding-top: 14px; }
   @media (min-width: 760px) {
     body.is-fullscreen .street {
-      max-width: min(100%, max(680px, calc((100vh - 200px) / 5 * 0.92 * 6 + 5 * 14px)));
+      max-width: min(100%, max(680px, calc((100vh - 220px) / 5 * 0.92 * 6 + 5 * 14px)));
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .flake, .bulb, .halo, .window-glow { animation: none; }
     .spot.found .friend, .found-card .friend { animation: none; }
+    .spot.peek .house { animation: none; transform: translateY(-40%); }
+    .spot.peek .empty-puff { animation: none; opacity: 1; }
     .spot .house { transition: none; }
   }
 </style>
@@ -886,7 +938,7 @@ function newRound() {
     spot.className = "spot";
     spot.dataset.letter = letter;
     spot.setAttribute("aria-label", "House " + letter);
-    spot.innerHTML = `<div class="yard"></div><div class="friend-slot"></div><div class="house">${houseSVG(index, letter)}</div>`;
+    spot.innerHTML = `<div class="yard"></div><div class="empty-puff" aria-hidden="true">empty!</div><div class="friend-slot"></div><div class="house">${houseSVG(index, letter)}</div>`;
     spot.addEventListener("click", () => guess(spot));
     rows[index].appendChild(spot);
   });
