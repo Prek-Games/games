@@ -181,7 +181,63 @@
       margin-top: 36px;
       font-size: 0.95rem;
       color: var(--soft-ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
     }
+
+    footer p { margin: 0; }
+
+    .room-box {
+      width: min(460px, 100%);
+      text-align: left;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 16px;
+      padding: 10px 16px;
+    }
+
+    .room-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--soft-ink);
+    }
+
+    .room-box form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .room-box label { font-weight: 700; color: var(--ink); }
+
+    .room-row { display: flex; gap: 8px; }
+
+    .room-row input {
+      flex: 1;
+      min-width: 0;
+      font: inherit;
+      padding: 8px 12px;
+      border: 2px solid #b9c6d8;
+      border-radius: 10px;
+    }
+
+    .room-row input:focus { outline: none; border-color: var(--sky); }
+
+    .room-row button {
+      font: inherit;
+      font-weight: 800;
+      padding: 8px 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: linear-gradient(180deg, #ffe680, var(--sun));
+      box-shadow: 0 3px 0 #de9d27;
+    }
+
+    .room-note { font-weight: 700; color: var(--ink); min-height: 1.2em; }
+    .room-help { font-size: 0.85rem; }
 
     @media (prefers-reduced-motion: reduce) {
       .game { transition: none; }
@@ -189,6 +245,7 @@
   </style>
 <!-- Visitor counts (GoatCounter: no cookies, no personal data). Counts page visits only. -->
 <script data-goatcounter="https://prekgames.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="usage.js" data-game="home" data-title="Preschool Games"></script>
 </head>
 <body>
   <main>
@@ -296,7 +353,41 @@
       </a>
     </div>
 
-    <footer>Works on smartboards, tablets and computers.</footer>
+    <footer>
+      <p>Works on smartboards, tablets and computers.</p>
+      <details class="room-box" id="room-box">
+        <summary>Teachers: name this device for usage stats</summary>
+        <form id="room-form" autocomplete="off">
+          <label for="room-input">Classroom or device name</label>
+          <div class="room-row">
+            <input id="room-input" type="text" maxlength="40" placeholder="Room 4 board">
+            <button type="submit">Save</button>
+          </div>
+          <p class="room-note" id="room-note" aria-live="polite"></p>
+          <p class="room-help">This name is saved on this device only and goes with the play-time counts, so you can tell classrooms apart. It never records anything about the children.</p>
+        </form>
+      </details>
+    </footer>
   </main>
+<script>
+  (function () {
+    var form = document.getElementById("room-form");
+    var input = document.getElementById("room-input");
+    var note = document.getElementById("room-note");
+    function show() {
+      var room = window.prekUsage ? window.prekUsage.getRoom() : "";
+      note.textContent = room ? "This device is named: " + room : "This device has no name yet.";
+      if (room && !input.value) input.value = room;
+    }
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!window.prekUsage) { note.textContent = "Couldn't save the name. Try reloading the page."; return; }
+      window.prekUsage.setRoom(input.value);
+      input.value = window.prekUsage.getRoom();
+      show();
+    });
+    show();
+  })();
+</script>
 </body>
 </html>
